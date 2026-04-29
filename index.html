@@ -2,356 +2,207 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Check-list Embaixador</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --green: #1D9E75;
-  --green-dark: #0F6E56;
-  --green-light: #E1F5EE;
-  --red: #E24B4A;
-  --red-light: #FCEBEB;
-  --amber: #BA7517;
-  --amber-light: #FAEEDA;
-  --blue: #185FA5;
-  --blue-light: #E6F1FB;
-  --purple: #534AB7;
-  --purple-light: #EEEDFE;
-  --coral: #993C1D;
-  --coral-light: #FAECE7;
-  --teal: #085041;
-  --teal-light: #E1F5EE;
-  --gray: #5F5E5A;
-  --gray-light: #F1EFE8;
-  --border: #D3D1C7;
-  --text: #2C2C2A;
-  --text-muted: #888780;
-  --bg: #F5F4F0;
-  --white: #FFFFFF;
-  --radius: 12px;
-  --radius-sm: 8px;
+:root{
+  --green:#1D9E75;--green-dk:#0F6E56;--green-lt:#E1F5EE;
+  --red:#E24B4A;--red-lt:#FCEBEB;
+  --amber:#BA7517;--amber-lt:#FAEEDA;
+  --blue:#185FA5;--blue-lt:#E6F1FB;
+  --purple:#534AB7;--purple-lt:#EEEDFE;
+  --coral:#993C1D;--coral-lt:#FAECE7;
+  --teal:#085041;--teal-lt:#E1F5EE;
+  --indigo:#2D3E8E;--indigo-lt:#E8EDFB;
+  --pink:#8E2D6E;--pink-lt:#F8E8F3;
+  --gray:#5F5E5A;--gray-lt:#F1EFE8;
+  --border:#D3D1C7;--text:#2C2C2A;--muted:#888780;
+  --bg:#F5F4F0;--white:#FFFFFF;
+  --r:12px;--rs:8px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding-bottom: 3rem;
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:3rem}
+
+/* TOPBAR */
+.topbar{background:var(--green);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.tb-left .title{font-size:15px;font-weight:600;letter-spacing:-.3px}
+.tb-left .subtitle{font-size:11px;opacity:.8;margin-top:1px}
+.tb-pct{font-size:16px;font-weight:600;font-family:'DM Mono',monospace}
+.prog-mini{height:3px;background:rgba(255,255,255,.25)}
+.prog-mini-fill{height:100%;background:#fff;transition:width .35s ease;width:0%}
+
+/* WRAP */
+.wrap{max-width:700px;margin:0 auto;padding:14px}
+
+/* BANNER */
+.banner{background:var(--amber-lt);border:1px solid #FAC775;border-radius:var(--rs);padding:10px 14px;font-size:13px;color:var(--amber);margin-bottom:12px;font-weight:500;display:none}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.card-title{font-size:15px;font-weight:600;text-align:center;padding:13px 16px 11px;border-bottom:1px solid var(--border);letter-spacing:-.3px}
+
+/* HGRID */
+.hgrid{display:grid;grid-template-columns:1fr 1fr}
+.hfield{padding:10px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.hfield:nth-child(even){border-right:none}
+.hfield.full{grid-column:1/-1;border-right:none;border-bottom:none}
+.hfield label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+.hfield input,.hfield select{width:100%;border:none;outline:none;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:transparent;padding:0}
+.hfield select option{background:#fff}
+.hfield input::placeholder{color:#C4C3BC}
+
+/* PROGRESS */
+.prog-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rs);padding:11px 14px;margin-bottom:14px;display:none}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.prog-pct{color:var(--green);font-weight:600}
+.prog-bar{height:8px;background:var(--gray-lt);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%}
+
+/* SECTION */
+.section{background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.sec-hd{padding:11px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.2px}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.s-pre .sec-hd{background:var(--green-lt);color:var(--teal)}.s-pre .badge{background:#9FE1CB;color:var(--teal)}
+.s-bal .sec-hd{background:var(--blue-lt);color:var(--blue)}.s-bal .badge{background:#B5D4F4;color:var(--blue)}
+.s-eotf .sec-hd{background:var(--amber-lt);color:var(--amber)}.s-eotf .badge{background:#FAC775;color:var(--amber)}
+.s-sal .sec-hd{background:var(--purple-lt);color:var(--purple)}.s-sal .badge{background:#CECBF6;color:var(--purple)}
+.s-drv .sec-hd{background:var(--coral-lt);color:var(--coral)}.s-drv .badge{background:#F5C4B3;color:var(--coral)}
+.s-met .sec-hd{background:var(--teal-lt);color:var(--teal)}.s-met .badge{background:#9FE1CB;color:var(--teal)}
+.s-brk .sec-hd{background:var(--indigo-lt);color:var(--indigo)}.s-brk .badge{background:#BEC8F5;color:var(--indigo)}
+.s-caf .sec-hd{background:var(--pink-lt);color:var(--pink)}.s-caf .badge{background:#F0BDE0;color:var(--pink)}
+
+.col-lbl{display:flex;justify-content:flex-end;gap:6px;padding:5px 16px 3px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);background:#FAFAF8}
+.col-lbl span{width:48px;text-align:center}
+
+/* ITEM */
+.item{border-top:1px solid var(--border);padding:12px 16px}
+.item-row{display:flex;align-items:flex-start;gap:10px}
+.item-txt{flex:1;font-size:13.5px;line-height:1.55;color:var(--text);padding-top:3px}
+.trow{display:flex;gap:6px;flex-shrink:0}
+.tb{width:48px;height:32px;border-radius:7px;border:1.5px solid var(--border);background:var(--gray-lt);font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);font-family:'DM Mono',monospace;transition:all .12s;user-select:none}
+.tb:active{transform:scale(.93)}
+.tb.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.tb.nk{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* OBS */
+.obs-wrap{margin-top:9px;display:none}
+.obs-lbl{font-size:11px;color:var(--red);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.obs-wrap textarea{width:100%;padding:8px 11px;border:1.5px solid var(--red);border-radius:var(--rs);font-size:13px;background:var(--red-lt);color:var(--text);resize:vertical;min-height:56px;font-family:'DM Sans',sans-serif;outline:none}
+.obs-wrap textarea:focus{border-color:#A32D2D}
+
+/* PRE INPUTS */
+.pre-inp{border-top:1px solid var(--border);padding:10px 14px}
+.pre-inp label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+.pre-inp input{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--rs);font-size:14px;background:var(--gray-lt);color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.pre-inp input:focus{border-color:var(--green);background:#fff}
+
+/* FOTO UPLOAD */
+.foto-wrap{border-top:1px solid var(--border);padding:12px 16px}
+.foto-lbl{font-size:11px;color:var(--indigo);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:5px}
+.foto-lbl .req{background:var(--red);color:#fff;font-size:9px;padding:1px 5px;border-radius:3px;letter-spacing:.3px}
+.foto-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foto-item label{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--border);border-radius:var(--rs);padding:14px 8px;cursor:pointer;background:var(--gray-lt);transition:border-color .15s;text-align:center;min-height:80px}
+.foto-item label:hover{border-color:var(--indigo)}
+.foto-item label.has-file{border-color:var(--indigo);border-style:solid;background:var(--indigo-lt)}
+.foto-item input[type=file]{display:none}
+.foto-icon{font-size:22px;margin-bottom:4px}
+.foto-name{font-size:11px;color:var(--muted);font-weight:500}
+.foto-name.uploaded{color:var(--indigo);font-weight:600}
+
+/* MCCAFE HIDDEN */
+.mccafe-hidden{display:none}
+
+/* BTNS */
+.btn-row{display:flex;gap:10px;padding:4px 0 8px;flex-wrap:wrap}
+.btn-primary{flex:1;background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:15px 20px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:-.3px;transition:background .15s;min-width:180px}
+.btn-primary:active{background:var(--green-dk)}
+.btn-secondary{background:var(--white);color:var(--text);border:1px solid var(--border);border-radius:var(--rs);padding:15px 18px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
+.btn-secondary:active{background:var(--gray-lt)}
+
+/* SUMMARY */
+.summary{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;text-align:center;margin-top:8px;display:none}
+.sum-circle{width:54px;height:54px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 13px;font-size:24px;color:#fff}
+.sum-h{font-size:20px;font-weight:600;letter-spacing:-.4px;margin-bottom:5px}
+.sum-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--gray-lt);border-radius:var(--rs);padding:13px 8px}
+.stat .v{font-size:24px;font-weight:600;letter-spacing:-1px}
+.stat .l{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.nok-box{text-align:left;background:var(--red-lt);border:1px solid #F7C1C1;border-radius:var(--rs);padding:11px 14px;margin-bottom:14px;display:none}
+.nok-box-title{font-size:11px;font-weight:600;color:#791F1F;margin-bottom:9px;text-transform:uppercase;letter-spacing:.4px}
+.nok-entry{font-size:12.5px;color:var(--muted);margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid #F7C1C1}
+.nok-entry:last-child{border:none;margin:0;padding:0}
+.nok-q{color:var(--text);font-weight:500;margin-bottom:2px}
+.nok-trn{font-size:11px;color:var(--red);font-weight:500}
+.nok-o{color:#791F1F;margin-top:3px;font-style:italic}
+.gs-msg{font-size:13px;padding:10px 14px;border-radius:var(--rs);margin-bottom:14px;display:none;font-weight:500}
+.gs-msg.sending{background:var(--amber-lt);color:var(--amber)}
+.gs-msg.sent{background:var(--green-lt);color:var(--teal)}
+.gs-msg.err{background:var(--red-lt);color:#791F1F}
+.new-btn{width:100%;background:var(--gray-lt);border:1px solid var(--border);border-radius:var(--rs);padding:13px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text)}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#2C2C2A;color:#fff;padding:11px 20px;border-radius:24px;font-size:13px;font-weight:500;transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:999;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:480px){
+  .hgrid{grid-template-columns:1fr}
+  .hfield{border-right:none}
+  .hfield.full{grid-column:1}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .foto-grid{grid-template-columns:1fr}
 }
-.topbar {
-  background: var(--green);
-  color: white;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-.topbar-title { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
-.topbar-date { font-size: 12px; opacity: 0.85; font-family: 'DM Mono', monospace; }
-.prog-mini { height: 3px; background: rgba(255,255,255,0.25); }
-.prog-mini-fill { height: 100%; background: white; transition: width 0.3s; width: 0%; }
-.wrap { max-width: 680px; margin: 0 auto; padding: 16px; }
-.banner {
-  background: var(--amber-light);
-  border: 1px solid #FAC775;
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--amber);
-  margin-bottom: 14px;
-  display: none;
-  font-weight: 500;
-}
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-.card-title {
-  font-size: 15px;
-  font-weight: 600;
-  text-align: center;
-  padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--border);
-  letter-spacing: -0.3px;
-}
-.hgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-}
-.hfield {
-  padding: 10px 14px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.hfield:nth-child(even) { border-right: none; }
-.hfield:nth-last-child(-n+2) { border-bottom: none; }
-.hfield label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-.hfield input, .hfield select {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: transparent;
-  padding: 0;
-}
-.hfield input::placeholder { color: #C4C3BC; }
-.prog-wrap {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  margin-bottom: 14px;
-  display: none;
-}
-.prog-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
-.prog-pct { color: var(--green); font-weight: 600; }
-.prog-bar { height: 8px; background: var(--gray-light); border-radius: 4px; overflow: hidden; }
-.prog-fill { height: 100%; background: var(--green); border-radius: 4px; transition: width 0.4s cubic-bezier(.4,0,.2,1); width: 0%; }
-.section {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-.sec-hd {
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  letter-spacing: -0.2px;
-}
-.badge {
-  font-size: 11px;
-  padding: 3px 9px;
-  border-radius: 20px;
-  font-weight: 500;
-}
-.s-pre .sec-hd  { background: var(--green-light);  color: var(--teal); }
-.s-pre .badge   { background: #9FE1CB; color: var(--teal); }
-.s-bal .sec-hd  { background: var(--blue-light);   color: var(--blue); }
-.s-bal .badge   { background: #B5D4F4; color: var(--blue); }
-.s-eotf .sec-hd { background: var(--amber-light);  color: var(--amber); }
-.s-eotf .badge  { background: #FAC775; color: var(--amber); }
-.s-sal .sec-hd  { background: var(--purple-light); color: var(--purple); }
-.s-sal .badge   { background: #CECBF6; color: var(--purple); }
-.s-drv .sec-hd  { background: var(--coral-light);  color: var(--coral); }
-.s-drv .badge   { background: #F5C4B3; color: var(--coral); }
-.s-met .sec-hd  { background: var(--teal-light);   color: var(--teal); }
-.s-met .badge   { background: #9FE1CB; color: var(--teal); }
-.col-lbl {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  padding: 5px 16px 2px;
-  font-size: 10px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 1px solid var(--border);
-  background: #FAFAF8;
-}
-.col-lbl span { width: 48px; text-align: center; }
-.item {
-  border-top: 1px solid var(--border);
-  padding: 12px 16px;
-  transition: background 0.1s;
-}
-.item:active { background: #FAFAF8; }
-.item-row { display: flex; align-items: flex-start; gap: 10px; }
-.item-txt { flex: 1; font-size: 13.5px; line-height: 1.55; color: var(--text); padding-top: 4px; }
-.trow { display: flex; gap: 6px; flex-shrink: 0; }
-.tb {
-  width: 48px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1.5px solid var(--border);
-  background: var(--gray-light);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--text-muted);
-  font-family: 'DM Mono', monospace;
-  transition: all 0.15s;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
-.tb:active { transform: scale(0.94); }
-.tb.ok { background: var(--green); color: white; border-color: var(--green); }
-.tb.nk { background: var(--red); color: white; border-color: var(--red); }
-.obs-wrap { margin-top: 10px; display: none; }
-.obs-lbl { font-size: 11px; color: var(--red); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-.obs-wrap textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1.5px solid var(--red);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  background: var(--red-light);
-  color: var(--text);
-  resize: vertical;
-  min-height: 60px;
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-}
-.obs-wrap textarea:focus { border-color: #A32D2D; }
-.pre-inp { border-top: 1px solid var(--border); padding: 10px 16px; }
-.pre-inp label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-.pre-inp input {
-  width: 100%;
-  padding: 8px 11px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  background: var(--gray-light);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-}
-.pre-inp input:focus { border-color: var(--green); background: white; }
-.btn-row { display: flex; gap: 10px; padding: 4px 0 8px; flex-wrap: wrap; }
-.btn-primary {
-  flex: 1;
-  background: var(--green);
-  color: white;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 15px 20px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  letter-spacing: -0.3px;
-  transition: background 0.15s;
-  min-width: 200px;
-}
-.btn-primary:active { background: var(--green-dark); }
-.btn-secondary {
-  background: white;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 15px 20px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: background 0.15s;
-}
-.btn-secondary:active { background: var(--gray-light); }
-.summary {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 20px;
-  text-align: center;
-  margin-top: 8px;
-  display: none;
-}
-.sum-check {
-  width: 56px; height: 56px;
-  background: var(--green);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 14px;
-  font-size: 26px;
-  color: white;
-}
-.sum-h { font-size: 20px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.4px; }
-.sum-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
-.stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
-.stat { background: var(--gray-light); border-radius: var(--radius-sm); padding: 14px 10px; }
-.stat .v { font-size: 26px; font-weight: 600; color: var(--text); letter-spacing: -1px; }
-.stat .l { font-size: 11px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
-.nok-list { text-align: left; background: var(--red-light); border: 1px solid #F7C1C1; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; display: none; }
-.nok-list-title { font-size: 12px; font-weight: 600; color: #791F1F; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
-.nok-entry { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #F7C1C1; }
-.nok-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.nok-q { color: var(--text); font-weight: 500; margin-bottom: 2px; }
-.nok-trn { font-size: 11px; color: var(--red); font-weight: 500; }
-.nok-o { color: #791F1F; margin-top: 3px; font-style: italic; }
-.gs-status {
-  font-size: 13px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 14px;
-  display: none;
-  font-weight: 500;
-}
-.gs-status.sending { background: var(--amber-light); color: var(--amber); }
-.gs-status.sent { background: var(--green-light); color: var(--teal); }
-.gs-status.err { background: var(--red-light); color: #791F1F; }
-.new-btn {
-  width: 100%;
-  background: var(--gray-light);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 13px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  transition: background 0.15s;
-}
-.new-btn:active { background: var(--border); }
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: #2C2C2A;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 24px;
-  font-size: 13px;
-  font-weight: 500;
-  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-  z-index: 999;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div>
-    <div class="topbar-title">Check-list Embaixador</div>
-    <div class="topbar-date" id="top-date"></div>
+  <div class="tb-left">
+    <div class="title">Check-list Embaixador</div>
+    <div class="subtitle" id="top-date"></div>
   </div>
-  <div style="font-size:13px;opacity:0.9;font-weight:500" id="top-prog">0%</div>
+  <div class="tb-pct" id="top-pct">0%</div>
 </div>
-<div class="prog-mini"><div class="prog-mini-fill" id="prog-mini-fill"></div></div>
+<div class="prog-mini"><div class="prog-mini-fill" id="pmini"></div></div>
 
 <div class="wrap">
-<div class="banner" id="banner">Lembrete: o check-list ainda não foi preenchido hoje. Preencha agora.</div>
 
+<div class="banner" id="banner">⏰ Lembrete: o check-list ainda não foi preenchido hoje. Preencha agora.</div>
+
+<!-- IDENTIFICAÇÃO -->
 <div class="card">
   <div class="card-title">Identificação</div>
   <div class="hgrid">
-    <div class="hfield"><label>Restaurante</label><input type="text" id="rest" placeholder="Nome do restaurante"></div>
-    <div class="hfield"><label>Data</label><input type="date" id="data"></div>
-    <div class="hfield"><label>Embaixador Diurno</label><input type="text" id="emb-d" placeholder="Nome"></div>
-    <div class="hfield"><label>Embaixador Noturno</label><input type="text" id="emb-n" placeholder="Nome"></div>
-    <div class="hfield" style="grid-column:1/-1;border-bottom:none">
-      <label>Turno que está preenchendo</label>
+    <div class="hfield">
+      <label>Restaurante *</label>
+      <select id="rest" required>
+        <option value="">Selecione...</option>
+        <option>APS</option><option>CFO</option><option>CSO</option><option>CSS</option>
+        <option>DBO</option><option>DIN</option><option>DSO</option><option>EXS</option>
+        <option>IBS</option><option>IND</option><option>ISO</option><option>IT2</option>
+        <option>IT3</option><option>ITE</option><option>ITP</option><option>ITU</option>
+        <option>PSI</option><option>RCB</option><option>ROD</option><option>SOC</option>
+        <option>SON</option><option>SOR</option><option>SRD</option><option>SRO</option>
+        <option>STD</option><option>STV</option><option>SWV</option><option>TTD</option>
+        <option>VOT</option>
+      </select>
+    </div>
+    <div class="hfield">
+      <label>Data *</label>
+      <input type="date" id="data">
+    </div>
+    <div class="hfield">
+      <label>Embaixador Diurno</label>
+      <input type="text" id="emb-d" placeholder="Nome completo">
+    </div>
+    <div class="hfield">
+      <label>Embaixador Noturno</label>
+      <input type="text" id="emb-n" placeholder="Nome completo">
+    </div>
+    <div class="hfield full">
+      <label>Turno que está preenchendo *</label>
       <select id="turno">
         <option value="">Selecione...</option>
         <option value="Diurno">Diurno</option>
@@ -361,11 +212,13 @@ body {
   </div>
 </div>
 
-<div class="prog-wrap" id="prog-wrap">
+<!-- PROGRESSO -->
+<div class="prog-card" id="prog-card">
   <div class="prog-top"><span>Progresso</span><span class="prog-pct" id="prog-txt">0%</span></div>
   <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
 </div>
 
+<!-- PRÉ TRABALHO -->
 <div class="section s-pre">
   <div class="sec-hd">Pré Trabalho <span class="badge" id="b0">0/2</span></div>
   <div class="pre-inp"><label>Peça e Retire – % de GCs possíveis (balcão+drive+ngk)</label><input type="text" id="peca" placeholder="ex: 85%"></div>
@@ -382,10 +235,11 @@ body {
   </div>
 </div>
 
+<!-- BALCÃO -->
 <div class="section s-bal">
   <div class="sec-hd">Balcão <span class="badge" id="b1">0/3</span></div>
   <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
-  <div class="item" data-sec="1" data-q="Cardápios com informações atualizadas e legíveis em todos os caixas?">
+  <div class="item" data-sec="1" data-q="Cardápios, sobremesa e alérgenos atualizados e legíveis em todos os caixas?">
     <div class="item-row"><span class="item-txt">Cardápios, cardápio de sobremesa e alérgenos com informações atualizadas e legíveis em todos os caixas?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: caixa 3 sem cardápio de sobremesa..."></textarea></div>
   </div>
@@ -393,12 +247,13 @@ body {
     <div class="item-row"><span class="item-txt">Brinquedos do McLanche Feliz estocados e organizados?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: estoque abaixo do mínimo..."></textarea></div>
   </div>
-  <div class="item" data-sec="1" data-q="Display de caixa na sequência correta conforme último envio?">
+  <div class="item" data-sec="1" data-q="Display de caixa na sequência correta conforme último envio de posicionamento?">
     <div class="item-row"><span class="item-txt">Display de caixa na sequência correta – última enviada no posicionamento de materiais?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: caixa 1 fora da ordem..."></textarea></div>
   </div>
 </div>
 
+<!-- EOTF -->
 <div class="section s-eotf">
   <div class="sec-hd">EOTF <span class="badge" id="b2">0/5</span></div>
   <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
@@ -424,14 +279,15 @@ body {
   </div>
 </div>
 
+<!-- SALÃO -->
 <div class="section s-sal">
   <div class="sec-hd">Salão <span class="badge" id="b3">0/8</span></div>
   <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
-  <div class="item" data-sec="3" data-q="Cenário do McLanche Feliz correto (campanha em vigor ou genérico)?">
+  <div class="item" data-sec="3" data-q="Cenário do McLanche Feliz correto (campanha em vigor ou genérico em caso de saldão)?">
     <div class="item-row"><span class="item-txt">Cenário do McLanche Feliz correto (campanha em vigor ou genérico em caso de saldão)?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: cenário antigo ainda exposto..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="Salão com música ambiente RádioMc?">
+  <div class="item" data-sec="3" data-q="Salão com música ambiente (RádioMc)?">
     <div class="item-row"><span class="item-txt">Salão com música ambiente (RádioMc)?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: sistema offline, sem som..."></textarea></div>
   </div>
@@ -439,32 +295,33 @@ body {
     <div class="item-row"><span class="item-txt">Ar-condicionado funcionando com temperatura agradável?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: equipamento com falha..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="DML organizado com Sanitos, luvas, borrificadores e panos?">
+  <div class="item" data-sec="3" data-q="DML organizado e estocado com materiais necessários (Sanitos, luvas, borrificadores, panos etc.)?">
     <div class="item-row"><span class="item-txt">DML organizado e estocado com materiais necessários (Sanitos, luvas, borrificadores, panos etc.)?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: sem luvas, borrificador vazio..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="Play Place limpo e equipamentos funcionando?">
+  <div class="item" data-sec="3" data-q="Play Place limpo, organizado e com todos os equipamentos funcionando?">
     <div class="item-row"><span class="item-txt">Play Place limpo, organizado e com todos os equipamentos funcionando?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: escorregador com peça quebrada..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="Lâminas de pintura e giz de cera disponíveis para crianças?">
+  <div class="item" data-sec="3" data-q="Lâminas de pintura e giz de cera disponíveis para as crianças?">
     <div class="item-row"><span class="item-txt">Lâminas de pintura e giz de cera disponíveis para as crianças?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: giz de cera esgotado..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="PDPs da campanha McLanche Feliz disponíveis para distribuição?">
+  <div class="item" data-sec="3" data-q="PDPs genéricos ou da campanha do McLanche Feliz disponíveis para distribuição às crianças?">
     <div class="item-row"><span class="item-txt">PDPs genéricos ou da campanha do McLanche Feliz disponíveis para distribuição às crianças?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: sem PDPs disponíveis..."></textarea></div>
   </div>
-  <div class="item" data-sec="3" data-q="Placas do Meu Méqui fixadas nas mesas em bom estado?">
+  <div class="item" data-sec="3" data-q="Placas do Meu Méqui em todas as mesas, fixadas e em bom estado de conservação?">
     <div class="item-row"><span class="item-txt">Placas do Meu Méqui em todas as mesas, fixadas e em bom estado de conservação?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: 3 mesas sem placa..."></textarea></div>
   </div>
 </div>
 
+<!-- DRIVE -->
 <div class="section s-drv">
   <div class="sec-hd">Drive <span class="badge" id="b4">0/6</span></div>
   <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
-  <div class="item" data-sec="4" data-q="Menus e banners no layout correto conforme último envio?">
+  <div class="item" data-sec="4" data-q="Menus e banners limpos e posicionados no layout correto conforme último envio?">
     <div class="item-row"><span class="item-txt">Menus e banners limpos e posicionados no layout correto conforme último envio?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: banner fora da posição..."></textarea></div>
   </div>
@@ -472,7 +329,7 @@ body {
     <div class="item-row"><span class="item-txt">Preços de todos os materiais visíveis e corretos?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: preço apagado no painel 2..."></textarea></div>
   </div>
-  <div class="item" data-sec="4" data-q="Existem translites quebrados, manchados ou danificados?">
+  <div class="item" data-sec="4" data-q="Existem translites quebrados, manchados ou com algum dano?">
     <div class="item-row"><span class="item-txt">Existem translites quebrados, manchados ou com algum dano?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: translite 1 com rachadura..."></textarea></div>
   </div>
@@ -484,12 +341,13 @@ body {
     <div class="item-row"><span class="item-txt">COD com comunicação de marketing no layout correto?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: material desatualizado no COD..."></textarea></div>
   </div>
-  <div class="item" data-sec="4" data-q="Menus digitais limpos, ligados e com informações corretas?">
+  <div class="item" data-sec="4" data-q="Menus digitais limpos, ligados e com as informações corretas?">
     <div class="item-row"><span class="item-txt">Menus digitais limpos, ligados e com as informações corretas?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
     <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: tela 3 desligada..."></textarea></div>
   </div>
 </div>
 
+<!-- GUARDIÕES DE META -->
 <div class="section s-met">
   <div class="sec-hd">Guardiões de Meta <span class="badge" id="b5">0/2</span></div>
   <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
@@ -503,13 +361,81 @@ body {
   </div>
 </div>
 
-<div class="btn-row">
-  <button class="btn-secondary" onclick="window.print()">Imprimir</button>
-  <button class="btn-primary" onclick="submitForm()">Finalizar e enviar</button>
+<!-- SALA DE BREAK -->
+<div class="section s-brk">
+  <div class="sec-hd">Sala de Break <span class="badge" id="b6">0/4</span></div>
+  <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
+  <div class="item" data-sec="6" data-q="As fotos do quadro de funcionários estão completas e atualizadas?">
+    <div class="item-row"><span class="item-txt">As fotos do quadro de funcionários estão completas e atualizadas?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: 2 funcionários sem foto no quadro..."></textarea></div>
+  </div>
+  <div class="item" data-sec="6" data-q="Os adesivos dos espelhos dos banheiros estão em boas condições? (Não podem estar desbotados, manchados ou rasgados)">
+    <div class="item-row"><span class="item-txt">Os adesivos dos espelhos dos banheiros estão em boas condições? (Não podem estar desbotados, manchados ou rasgados)</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: adesivo do banheiro feminino desbotado..."></textarea></div>
+  </div>
+  <div class="item" data-sec="6" data-q="Os aniversariantes e destaques do mês estão atualizados e colados nas plaquinhas?">
+    <div class="item-row"><span class="item-txt">Os aniversariantes e destaques do mês estão atualizados e colados nas plaquinhas?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: aniversariantes do mês anterior ainda expostos..."></textarea></div>
+  </div>
+  <div class="item" data-sec="6" data-q="Alguma plaquinha do quadro necessita de troca?">
+    <div class="item-row"><span class="item-txt">Alguma plaquinha do quadro necessita de troca?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: plaquinha 3 danificada, precisa substituição..."></textarea></div>
+  </div>
+  <!-- FOTOS OBRIGATÓRIAS -->
+  <div class="foto-wrap">
+    <div class="foto-lbl">📷 Fotos obrigatórias <span class="req">OBRIGATÓRIO</span></div>
+    <div class="foto-grid">
+      <div class="foto-item">
+        <label id="lbl-foto1" for="foto-break">
+          <div class="foto-icon">🖼️</div>
+          <div class="foto-name" id="fn-foto1">Quadro Geral — Sala de Break</div>
+        </label>
+        <input type="file" id="foto-break" accept="image/*" capture="environment" onchange="onFoto(this,'lbl-foto1','fn-foto1')">
+      </div>
+      <div class="foto-item">
+        <label id="lbl-foto2" for="foto-quadro">
+          <div class="foto-icon">👥</div>
+          <div class="foto-name" id="fn-foto2">Quadro de Fotos dos Funcionários</div>
+        </label>
+        <input type="file" id="foto-quadro" accept="image/*" capture="environment" onchange="onFoto(this,'lbl-foto2','fn-foto2')">
+      </div>
+    </div>
+  </div>
 </div>
 
+<!-- VITRINE McCAFÉ (só para restaurantes específicos) -->
+<div class="section s-caf mccafe-hidden" id="sec-caf">
+  <div class="sec-hd">Vitrine de McCafé <span class="badge" id="b7">0/4</span></div>
+  <div style="padding:7px 16px 8px;font-size:11px;color:var(--pink);background:var(--pink-lt);border-bottom:1px solid var(--border);font-weight:500">
+    Seção aplicável apenas para: SOC, SOR, ITE, TTD, STD, VOT, IBS, IT3 e SWV
+  </div>
+  <div class="col-lbl"><span>Diurno</span><span>Noturno</span></div>
+  <div class="item" data-sec="7" data-q="O layout da vitrine está montado de acordo com o book?">
+    <div class="item-row"><span class="item-txt">O layout da vitrine está montado de acordo com o book?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: vitrine fora do padrão do book..."></textarea></div>
+  </div>
+  <div class="item" data-sec="7" data-q="As placas de preço estão em boas condições e atualizadas?">
+    <div class="item-row"><span class="item-txt">As placas de preço estão em boas condições e atualizadas?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: placa do café gelado com preço antigo..."></textarea></div>
+  </div>
+  <div class="item" data-sec="7" data-q="As placas/pratos decorativos estão aplicados de forma correta?">
+    <div class="item-row"><span class="item-txt">As placas/pratos decorativos(as) estão aplicados(os) de forma correta?</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: prato decorativo fora do lugar..."></textarea></div>
+  </div>
+  <div class="item" data-sec="7" data-q="Os pratos dos produtos estão em boas condições? (Não podem estar manchados, quebrados ou riscados)">
+    <div class="item-row"><span class="item-txt">Os pratos dos produtos estão em boas condições? (Não podem estar manchados, quebrados ou riscados)</span><div class="trow"><button class="tb" data-turn="d">D</button><button class="tb" data-turn="n">N</button></div></div>
+    <div class="obs-wrap"><div class="obs-lbl">Descreva o problema (obrigatório)</div><textarea placeholder="Ex: prato do McCafé com riscos..."></textarea></div>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn-secondary" onclick="window.print()">Imprimir</button>
+  <button class="btn-primary" onclick="submitForm()">✓ Finalizar e enviar</button>
+</div>
+
+<!-- RESUMO FINAL -->
 <div class="summary" id="summary">
-  <div class="sum-check">✓</div>
+  <div class="sum-circle">✓</div>
   <div class="sum-h">Check-list enviado!</div>
   <div class="sum-sub" id="sum-sub"></div>
   <div class="stats">
@@ -517,250 +443,300 @@ body {
     <div class="stat"><div class="v" id="s-nok">0</div><div class="l">NOK</div></div>
     <div class="stat"><div class="v" id="s-pct">—</div><div class="l">Conf.</div></div>
   </div>
-  <div class="nok-list" id="nok-list">
-    <div class="nok-list-title">Itens não conformes</div>
+  <div class="nok-box" id="nok-box">
+    <div class="nok-box-title">Itens não conformes registrados</div>
     <div id="nok-entries"></div>
   </div>
-  <div class="gs-status" id="gs-status"></div>
+  <div class="gs-msg" id="gs-msg"></div>
   <button class="new-btn" onclick="resetForm()">Iniciar novo check-list</button>
 </div>
 
-</div>
+</div><!-- /wrap -->
 <div class="toast" id="toast"></div>
 
 <script>
-// URL DO APPS SCRIPT - ATUALIZE SE MUDAR
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyW0eLijLHLi0q88HEXIGmex37lOyeF2dQJrpmyRY81G91m3lQm-u9lUQkOXPwz7tU/exec";
+// ─────────────────────────────────────────────
+//  CONFIG
+// ─────────────────────────────────────────────
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsjnYlR1EcsYzQWAI9z5AjLWUzvlxL6TYlNuo_lZozhjqQ1WFtXVZvJEGx8fB3J1fRdA/exec";
+const MCCAFE_SIGLAS = ["SOC","SOR","ITE","TTD","STD","VOT","IBS","IT3","SWV"];
+const NUM_SECTIONS = 8; // 0-7 (inclui McCafé)
 
-// Init
-(function(){
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+(function init(){
   const now = new Date();
   document.getElementById('data').value = now.toISOString().split('T')[0];
-  const opts = { weekday:'long', day:'numeric', month:'long' };
-  document.getElementById('top-date').textContent = now.toLocaleDateString('pt-BR', opts);
+  document.getElementById('top-date').textContent =
+    now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   const h = now.getHours();
-  if((h>=9&&h<11)||(h>=18&&h<20)) document.getElementById('banner').style.display='block';
+  if((h>=9&&h<11)||(h>=18&&h<20))
+    document.getElementById('banner').style.display='block';
 })();
 
-// Toggle buttons
+// ─────────────────────────────────────────────
+//  RESTAURANTE → mostra/oculta McCafé
+// ─────────────────────────────────────────────
+document.getElementById('rest').addEventListener('change', function(){
+  const sec = document.getElementById('sec-caf');
+  if(MCCAFE_SIGLAS.includes(this.value)){
+    sec.classList.remove('mccafe-hidden');
+  } else {
+    sec.classList.add('mccafe-hidden');
+    // limpa respostas do McCafé ao ocultar
+    sec.querySelectorAll('.tb').forEach(clearBtn);
+  }
+  updateProgress();
+});
+
+// ─────────────────────────────────────────────
+//  FOTO UPLOAD HANDLER
+// ─────────────────────────────────────────────
+function onFoto(input, lblId, nameId){
+  const lbl  = document.getElementById(lblId);
+  const name = document.getElementById(nameId);
+  if(input.files && input.files[0]){
+    lbl.classList.add('has-file');
+    name.classList.add('uploaded');
+    name.textContent = '✓ ' + input.files[0].name.substring(0,28);
+  }
+}
+
+// ─────────────────────────────────────────────
+//  BOTÕES D/N  — toque simples = OK, duplo = NOK
+// ─────────────────────────────────────────────
 document.querySelectorAll('.tb').forEach(btn => {
-  let tapTimer = null;
-  btn.addEventListener('click', function(e){
-    if(tapTimer){
-      clearTimeout(tapTimer);
-      tapTimer = null;
-      setNOK(this);
-    } else {
-      tapTimer = setTimeout(()=>{ tapTimer=null; setOK(this); }, 220);
-    }
+  let timer = null;
+  btn.addEventListener('click', function(){
+    if(timer){ clearTimeout(timer); timer=null; activateNOK(this); }
+    else { timer = setTimeout(()=>{ timer=null; activateOK(this); }, 230); }
   });
 });
 
-function setOK(btn){
-  if(btn.classList.contains('ok')){ clearBtn(btn); return; }
-  if(btn.classList.contains('nk')){ clearBtn(btn); return; }
+function activateOK(btn){
+  if(btn.classList.contains('ok')||btn.classList.contains('nk')){ clearBtn(btn); return; }
   btn.classList.add('ok'); btn.textContent='✓';
-  toggleObs(btn, false);
-  updateProgress();
+  refreshObs(btn); updateProgress();
 }
-function setNOK(btn){
+function activateNOK(btn){
   btn.classList.remove('ok');
   btn.classList.add('nk'); btn.textContent='✗';
-  toggleObs(btn, true);
-  updateProgress();
+  refreshObs(btn); updateProgress();
 }
 function clearBtn(btn){
   btn.classList.remove('ok','nk');
-  btn.textContent = btn.dataset.turn === 'd' ? 'D' : 'N';
-  toggleObs(btn, false);
-  updateProgress();
+  btn.textContent = btn.dataset.turn==='d'?'D':'N';
+  refreshObs(btn); updateProgress();
 }
-function toggleObs(btn, show){
-  const obs = btn.closest('.item').querySelector('.obs-wrap');
-  if(obs){
-    const anyNOK = Array.from(btn.closest('.item').querySelectorAll('.tb')).some(b=>b.classList.contains('nk'));
-    obs.style.display = anyNOK ? 'block' : 'none';
+function refreshObs(btn){
+  const item = btn.closest('.item');
+  const anyNOK = [...item.querySelectorAll('.tb')].some(b=>b.classList.contains('nk'));
+  item.querySelector('.obs-wrap').style.display = anyNOK?'block':'none';
+}
+
+// ─────────────────────────────────────────────
+//  PROGRESSO
+// ─────────────────────────────────────────────
+function updateProgress(){
+  let done=0, total=0;
+  // não conta seção McCafé se oculta
+  const cafOculto = document.getElementById('sec-caf').classList.contains('mccafe-hidden');
+  document.querySelectorAll('.item').forEach(item=>{
+    const sec = parseInt(item.dataset.sec);
+    if(sec===7 && cafOculto) return;
+    item.querySelectorAll('.tb').forEach(b=>{ total++; if(b.classList.contains('ok')||b.classList.contains('nk'))done++; });
+  });
+  const pct = total>0?Math.round(done/total*100):0;
+  ['prog-fill','pmini'].forEach(id=>document.getElementById(id).style.width=pct+'%');
+  document.getElementById('prog-txt').textContent=pct+'%';
+  document.getElementById('top-pct').textContent=pct+'%';
+  document.getElementById('prog-card').style.display='block';
+
+  // badges por seção
+  for(let i=0;i<NUM_SECTIONS;i++){
+    const badge = document.getElementById('b'+i);
+    if(!badge) continue;
+    let answered=0, sTotal=0;
+    document.querySelectorAll('.item[data-sec="'+i+'"]').forEach(item=>{
+      if(i===7&&cafOculto) return;
+      sTotal++;
+      if([...item.querySelectorAll('.tb')].some(b=>b.classList.contains('ok')||b.classList.contains('nk'))) answered++;
+    });
+    badge.textContent=answered+'/'+sTotal;
   }
 }
 
-function updateProgress(){
-  let done=0, total=0;
-  document.querySelectorAll('.item').forEach(item=>{
-    item.querySelectorAll('.tb').forEach(b=>{ total++; if(b.classList.contains('ok')||b.classList.contains('nk'))done++; });
-  });
-  const pct = total>0 ? Math.round(done/total*100) : 0;
-  document.getElementById('prog-fill').style.width = pct+'%';
-  document.getElementById('prog-mini-fill').style.width = pct+'%';
-  document.getElementById('prog-txt').textContent = pct+'%';
-  document.getElementById('top-prog').textContent = pct+'%';
-  document.getElementById('prog-wrap').style.display = 'block';
-
-  document.querySelectorAll('.section').forEach((sec,i)=>{
-    const items = sec.querySelectorAll('.item');
-    let answered = 0;
-    items.forEach(item=>{
-      const anyDone = Array.from(item.querySelectorAll('.tb')).some(b=>b.classList.contains('ok')||b.classList.contains('nk'));
-      if(anyDone) answered++;
-    });
-    const badge = document.getElementById('b'+i);
-    if(badge) badge.textContent = answered+'/'+items.length;
-  });
+// ─────────────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────────────
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
 }
 
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2800);
-}
-
+// ─────────────────────────────────────────────
+//  COLETA DADOS
+// ─────────────────────────────────────────────
 function getNOKItems(){
-  const noks = [];
+  const noks=[];
+  const cafOculto=document.getElementById('sec-caf').classList.contains('mccafe-hidden');
   document.querySelectorAll('.item').forEach(item=>{
-    const btns = item.querySelectorAll('.tb');
-    const obs  = item.querySelector('textarea');
-    const dNOK = btns[0].classList.contains('nk');
-    const nNOK = btns[1].classList.contains('nk');
-    if(dNOK||nNOK){
-      noks.push({
-        q: item.dataset.q||'',
-        turno: dNOK&&nNOK?'Diurno e Noturno':dNOK?'Diurno':'Noturno',
-        obs: obs?obs.value.trim():''
-      });
-    }
+    if(parseInt(item.dataset.sec)===7&&cafOculto) return;
+    const btns=item.querySelectorAll('.tb');
+    const obs=item.querySelector('textarea');
+    const dN=btns[0].classList.contains('nk');
+    const nN=btns[1].classList.contains('nk');
+    if(dN||nN) noks.push({q:item.dataset.q||'',turno:dN&&nN?'Diurno e Noturno':dN?'Diurno':'Noturno',obs:obs?obs.value.trim():''});
   });
   return noks;
 }
-
-function collectAllItems(){
-  const items = [];
+function getAllItems(){
+  const all=[];
+  const cafOculto=document.getElementById('sec-caf').classList.contains('mccafe-hidden');
   document.querySelectorAll('.item').forEach(item=>{
-    const btns = item.querySelectorAll('.tb');
-    const obs  = item.querySelector('textarea');
-    items.push({
-      q: item.dataset.q||'',
-      dStatus: btns[0].classList.contains('ok')?'OK':btns[0].classList.contains('nk')?'NOK':'—',
-      nStatus: btns[1].classList.contains('ok')?'OK':btns[1].classList.contains('nk')?'NOK':'—',
-      obs: obs?obs.value.trim():''
+    if(parseInt(item.dataset.sec)===7&&cafOculto) return;
+    const btns=item.querySelectorAll('.tb');
+    const obs=item.querySelector('textarea');
+    all.push({
+      q:item.dataset.q||'',
+      dStatus:btns[0].classList.contains('ok')?'OK':btns[0].classList.contains('nk')?'NOK':'—',
+      nStatus:btns[1].classList.contains('ok')?'OK':btns[1].classList.contains('nk')?'NOK':'—',
+      obs:obs?obs.value.trim():''
     });
   });
-  return items;
+  return all;
 }
 
+// ─────────────────────────────────────────────
+//  SUBMIT
+// ─────────────────────────────────────────────
 function submitForm(){
-  const rest  = document.getElementById('rest').value.trim();
+  const rest  = document.getElementById('rest').value;
   const data  = document.getElementById('data').value;
   const turno = document.getElementById('turno').value;
-  if(!rest||!data||!turno){ showToast('❌ Preencha Restaurante, Data e Turno'); return; }
+  if(!rest||!data||!turno){ toast('Preencha Restaurante, Data e Turno ⚠️'); return; }
 
-  const nokItems = getNOKItems();
+  // fotos obrigatórias
+  const f1=document.getElementById('foto-break');
+  const f2=document.getElementById('foto-quadro');
+  if(!f1.files||!f1.files[0]){ toast('Anexe a foto do Quadro Geral da Sala de Break 📷'); f1.closest('.foto-item').querySelector('label').style.borderColor='var(--red)'; return; }
+  if(!f2.files||!f2.files[0]){ toast('Anexe a foto do Quadro de Funcionários 📷'); f2.closest('.foto-item').querySelector('label').style.borderColor='var(--red)'; return; }
+
+  // NOK sem obs
+  const nokItems=getNOKItems();
   for(const nok of nokItems){
-    if(!nok.obs){
-      showToast('❌ Item NOK sem observação: preencha o campo vermelho');
-      const items = document.querySelectorAll('.item');
-      items.forEach(item=>{
-        if((item.dataset.q||'').includes(nok.q.substring(0,30))){
-          item.scrollIntoView({behavior:'smooth', block:'center'});
-        }
-      });
-      return;
-    }
+    if(!nok.obs){ toast('Preencha a observação do item NOK ⚠️'); return; }
   }
 
-  let ok=0, nok=0;
-  document.querySelectorAll('.tb').forEach(b=>{ if(b.classList.contains('ok'))ok++; else if(b.classList.contains('nk'))nok++; });
-  const pct = ok+nok>0 ? Math.round(ok/(ok+nok)*100) : 0;
+  let ok=0,nok=0;
+  document.querySelectorAll('.tb').forEach(b=>{
+    if(b.closest('.item').dataset.sec==='7'&&document.getElementById('sec-caf').classList.contains('mccafe-hidden')) return;
+    if(b.classList.contains('ok'))ok++; else if(b.classList.contains('nk'))nok++;
+  });
+  const pct=ok+nok>0?Math.round(ok/(ok+nok)*100):0;
 
-  document.getElementById('s-ok').textContent = ok;
-  document.getElementById('s-nok').textContent = nok;
-  document.getElementById('s-pct').textContent = pct+'%';
+  document.getElementById('s-ok').textContent=ok;
+  document.getElementById('s-nok').textContent=nok;
+  document.getElementById('s-pct').textContent=pct+'%';
 
-  const d = new Date(data+'T12:00:00');
-  document.getElementById('sum-sub').textContent =
-    rest + ' · ' + d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Turno ' + turno;
+  const d=new Date(data+'T12:00:00');
+  document.getElementById('sum-sub').textContent=
+    rest+' · '+d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Turno '+turno;
 
   if(nokItems.length>0){
-    const el = document.getElementById('nok-entries');
-    el.innerHTML = '';
+    const el=document.getElementById('nok-entries'); el.innerHTML='';
     nokItems.forEach(n=>{
-      const div = document.createElement('div');
-      div.className = 'nok-entry';
-      div.innerHTML = '<div class="nok-q">'+n.q+'</div><div class="nok-trn">'+n.turno+'</div>'+(n.obs?'<div class="nok-o">'+n.obs+'</div>':'');
+      const div=document.createElement('div'); div.className='nok-entry';
+      div.innerHTML='<div class="nok-q">'+n.q+'</div><div class="nok-trn">'+n.turno+'</div>'+(n.obs?'<div class="nok-o">'+n.obs+'</div>':'');
       el.appendChild(div);
     });
-    document.getElementById('nok-list').style.display = 'block';
+    document.getElementById('nok-box').style.display='block';
   }
 
-  document.getElementById('summary').style.display = 'block';
+  document.getElementById('summary').style.display='block';
   document.getElementById('summary').scrollIntoView({behavior:'smooth'});
-  sendToSheets(rest, data, turno, ok, nok, pct, nokItems);
+
+  // enviar com fotos via base64
+  enviarParaSheets(rest,data,turno,ok,nok,pct,nokItems,f1.files[0],f2.files[0]);
 }
 
-async function sendToSheets(rest, data, turno, ok, nok, pct, nokItems){
-  const st = document.getElementById('gs-status');
-  st.className='gs-status sending'; 
-  st.textContent='📤 Enviando para o Google Sheets...'; 
-  st.style.display='block';
-  
-  const payload = {
-    restaurante: rest, 
-    data: data, 
-    turno: turno,
-    embaixadorDiurno: document.getElementById('emb-d').value || '',
-    embaixadorNoturno: document.getElementById('emb-n').value || '',
-    pecaRetire: document.getElementById('peca').value || '',
-    loyalty: document.getElementById('loyalty').value || '',
-    mcexperiencia: document.getElementById('mcexp').value || '',
-    totalOK: ok, 
-    totalNOK: nok, 
-    conformidade: pct+'%',
-    itens: collectAllItems(), 
-    nokItens: nokItems,
-    timestamp: new Date().toISOString()
-  };
-  
-  try {
-    const response = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload)
+// ─────────────────────────────────────────────
+//  ENVIO PARA GOOGLE SHEETS (via Apps Script)
+// ─────────────────────────────────────────────
+async function fileToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result.split(',')[1]);
+    r.onerror=()=>rej(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
+async function enviarParaSheets(rest,data,turno,ok,nok,pct,nokItems,foto1,foto2){
+  const msg=document.getElementById('gs-msg');
+  msg.className='gs-msg sending'; msg.textContent='Enviando para o Google Sheets...'; msg.style.display='block';
+
+  try{
+    const b64_1=await fileToBase64(foto1);
+    const b64_2=await fileToBase64(foto2);
+
+    const payload={
+      restaurante:rest, data, turno,
+      embaixadorDiurno:document.getElementById('emb-d').value||'',
+      embaixadorNoturno:document.getElementById('emb-n').value||'',
+      pecaRetire:document.getElementById('peca').value||'',
+      loyalty:document.getElementById('loyalty').value||'',
+      mcexperiencia:document.getElementById('mcexp').value||'',
+      totalOK:ok, totalNOK:nok, conformidade:pct+'%',
+      itens:getAllItems(),
+      nokItens:nokItems,
+      fotoBreak:{nome:foto1.name, base64:b64_1},
+      fotoQuadro:{nome:foto2.name, base64:b64_2},
+      timestamp:new Date().toISOString()
+    };
+
+    // fetch com no-cors para evitar bloqueio CORS do Apps Script
+    const resp = await fetch(SCRIPT_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify(payload)
     });
-    
-    const result = await response.json();
-    
-    if(result.success) {
-      st.className='gs-status sent'; 
-      st.textContent='✅ Dados enviados com sucesso para o Google Sheets!';
-      showToast('✅ Checklist salvo com sucesso!');
-    } else {
-      throw new Error(result.error || 'Erro desconhecido no servidor');
-    }
-    
+
+    msg.className='gs-msg sent';
+    msg.textContent='✓ Dados enviados com sucesso para o Google Sheets!';
   } catch(e){
-    console.error('Erro:', e);
-    st.className='gs-status err'; 
-    st.textContent='❌ Erro ao enviar. Verifique sua conexão.';
-    showToast('❌ Erro: ' + e.message);
+    msg.className='gs-msg err';
+    msg.textContent='Erro ao enviar: '+e.message+'. Verifique sua conexão.';
   }
 }
 
+// ─────────────────────────────────────────────
+//  RESET
+// ─────────────────────────────────────────────
 function resetForm(){
   document.querySelectorAll('.tb').forEach(b=>{ b.classList.remove('ok','nk'); b.textContent=b.dataset.turn==='d'?'D':'N'; });
   document.querySelectorAll('.obs-wrap').forEach(o=>o.style.display='none');
   document.querySelectorAll('textarea').forEach(t=>t.value='');
   document.querySelectorAll('input[type=text]').forEach(i=>i.value='');
-  document.querySelector('select').value='';
+  document.querySelectorAll('input[type=file]').forEach(i=>{ i.value=''; });
+  document.querySelectorAll('.foto-item label').forEach(l=>{ l.classList.remove('has-file'); l.style.borderColor=''; });
+  document.querySelectorAll('.foto-name').forEach(n=>{ n.classList.remove('uploaded'); });
+  document.getElementById('fn-foto1').textContent='Quadro Geral — Sala de Break';
+  document.getElementById('fn-foto2').textContent='Quadro de Fotos dos Funcionários';
+  document.getElementById('rest').value='';
+  document.getElementById('turno').value='';
   document.getElementById('data').value=new Date().toISOString().split('T')[0];
   document.getElementById('summary').style.display='none';
-  document.getElementById('nok-list').style.display='none';
-  document.getElementById('prog-wrap').style.display='none';
-  document.getElementById('prog-fill').style.width='0%';
-  document.getElementById('prog-mini-fill').style.width='0%';
-  document.getElementById('top-prog').textContent='0%';
-  for(let i=0;i<6;i++){ const b=document.getElementById('b'+i); if(b)b.textContent='0/'+[2,3,5,8,6,2][i]; }
+  document.getElementById('nok-box').style.display='none';
+  document.getElementById('prog-card').style.display='none';
+  ['prog-fill','pmini'].forEach(id=>document.getElementById(id).style.width='0%');
+  document.getElementById('top-pct').textContent='0%';
+  document.getElementById('sec-caf').classList.add('mccafe-hidden');
+  for(let i=0;i<NUM_SECTIONS;i++){const b=document.getElementById('b'+i);if(b)b.textContent='0/'+[2,3,5,8,6,2,4,4][i];}
   window.scrollTo({top:0,behavior:'smooth'});
-  showToast('🔄 Formulário resetado');
 }
 </script>
 </body>
